@@ -1,0 +1,1107 @@
+{
+  "generated_at": "2026-11-29 02:56 UTC",
+  "sample": {
+    "n_raw_movies": 4803,
+    "n_model": 3210,
+    "year_min": 1916,
+    "year_max": 2016,
+    "hit_rate": 0.5616822429906542,
+    "franchise_rate": 0.09595015576323987,
+    "major_rate": 0.6271028037383177,
+    "cpi_target_year": 2016,
+    "funnel": [
+      {
+        "step": "movies file",
+        "n": 4803,
+        "note": "Raw tmdb_5000_movies.csv rows."
+      },
+      {
+        "step": "credits file",
+        "n": 4803,
+        "note": "Raw tmdb_5000_credits.csv rows."
+      },
+      {
+        "step": "merged on movie id",
+        "n": 4803,
+        "note": ""
+      },
+      {
+        "step": "collection field",
+        "n": 0,
+        "note": "belongs_to_collection is not in the TMDB 5000 movies file. Franchise uses keywords and prior titles."
+      },
+      {
+        "step": "dated releases",
+        "n": 4802,
+        "note": "Dropped rows with no parseable release date."
+      },
+      {
+        "step": "released status",
+        "n": 4794,
+        "note": "Dropped rumored and post-production rows."
+      },
+      {
+        "step": "reported budget and revenue",
+        "n": 3210,
+        "note": "Kept nominal budget >= 1000 and revenue >= 1000."
+      }
+    ]
+  },
+  "split": {
+    "cutoff": "2011-11-06",
+    "n_train": 2568,
+    "n_test": 642,
+    "train_year_min": 1916,
+    "train_year_max": 2011,
+    "test_year_min": 2011,
+    "test_year_max": 2016
+  },
+  "null_regression": {
+    "r2": -0.00048147794462138904,
+    "rmse": 1.9139879558438357,
+    "medape": 0.7579569004018387
+  },
+  "null_classification": {
+    "auc": 0.5,
+    "f1_always_hit": 0.7570183930300097,
+    "test_hit_rate": 0.6090342679127726,
+    "train_hit_rate": 0.5498442367601246
+  },
+  "metrics": [
+    {
+      "feature_set": "budget_only",
+      "model": "linear",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.45699053516252575,
+        "rmse": 1.4100625357927523,
+        "medape": 0.5893526966762241
+      },
+      "ci": {
+        "r2": {
+          "low": 0.3854319441873344,
+          "high": 0.519971077687692
+        },
+        "rmse": {
+          "low": 1.2499528112955574,
+          "high": 1.5739862826089657
+        }
+      },
+      "cv_mean": 0.31547751755078973,
+      "cv_std": 0.12985939275511862,
+      "n_features": 1,
+      "detail": {
+        "threshold": 0.5,
+        "alpha": 0.01
+      }
+    },
+    {
+      "feature_set": "budget_only",
+      "model": "linear",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7570183930300097,
+        "f1_at_05": 0.7475538160469667,
+        "threshold": 0.15,
+        "auc": 0.4555027969961586
+      },
+      "ci": {
+        "auc": {
+          "low": 0.4121779980879634,
+          "high": 0.5023221250915815
+        },
+        "f1": {
+          "low": 0.7249255213505462,
+          "high": 0.7864180639080631
+        }
+      },
+      "cv_mean": 0.4927768546660033,
+      "cv_std": 0.05297556502570278,
+      "n_features": 1,
+      "detail": {
+        "threshold": 0.15,
+        "C": 0.01
+      }
+    },
+    {
+      "feature_set": "budget_only",
+      "model": "lightgbm",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.42437283242344315,
+        "rmse": 1.451795064261446,
+        "medape": 0.5819266833168066
+      },
+      "ci": {
+        "r2": {
+          "low": 0.3516035932720133,
+          "high": 0.4909594220139301
+        },
+        "rmse": {
+          "low": 1.2806777538677128,
+          "high": 1.6221457071653844
+        }
+      },
+      "cv_mean": 0.29412566566834186,
+      "cv_std": 0.16415633581769232,
+      "n_features": 1,
+      "detail": {
+        "threshold": 0.5,
+        "n_estimators": 99
+      }
+    },
+    {
+      "feature_set": "budget_only",
+      "model": "lightgbm",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7570183930300097,
+        "f1_at_05": 0.7052154195011338,
+        "threshold": 0.15,
+        "auc": 0.5323310339205836
+      },
+      "ci": {
+        "auc": {
+          "low": 0.4846422240597953,
+          "high": 0.576551176926446
+        },
+        "f1": {
+          "low": 0.7249255213505462,
+          "high": 0.7864180639080631
+        }
+      },
+      "cv_mean": 0.5297564170105268,
+      "cv_std": 0.0395894299329913,
+      "n_features": 1,
+      "detail": {
+        "threshold": 0.15,
+        "n_estimators": 40
+      }
+    },
+    {
+      "feature_set": "extrinsic",
+      "model": "linear",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.5051910321272246,
+        "rmse": 1.3460260196361455,
+        "medape": 0.5791793343887865
+      },
+      "ci": {
+        "r2": {
+          "low": 0.44575563241558325,
+          "high": 0.5615178487937328
+        },
+        "rmse": {
+          "low": 1.1966127797440496,
+          "high": 1.4934914110014754
+        }
+      },
+      "cv_mean": 0.35487747021777716,
+      "cv_std": 0.1626778919076849,
+      "n_features": 27,
+      "detail": {
+        "threshold": 0.5,
+        "alpha": 1.3894954943731375
+      }
+    },
+    {
+      "feature_set": "extrinsic",
+      "model": "linear",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7483588621444202,
+        "f1_at_05": 0.6834437086092715,
+        "threshold": 0.39999999999999997,
+        "auc": 0.6655984756625671
+      },
+      "ci": {
+        "auc": {
+          "low": 0.622546521565749,
+          "high": 0.7099198009118265
+        },
+        "f1": {
+          "low": 0.7150518623290901,
+          "high": 0.7773017228035779
+        }
+      },
+      "cv_mean": 0.6038841662927543,
+      "cv_std": 0.03273768334999674,
+      "n_features": 27,
+      "detail": {
+        "threshold": 0.39999999999999997,
+        "C": 0.21544346900318834
+      }
+    },
+    {
+      "feature_set": "extrinsic",
+      "model": "lightgbm",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.47381804525105387,
+        "rmse": 1.3880421333591344,
+        "medape": 0.5564289484610788
+      },
+      "ci": {
+        "r2": {
+          "low": 0.39876843014893587,
+          "high": 0.5376590059577138
+        },
+        "rmse": {
+          "low": 1.2519615394001395,
+          "high": 1.5303090725739978
+        }
+      },
+      "cv_mean": 0.36875310476640083,
+      "cv_std": 0.14442902221507412,
+      "n_features": 27,
+      "detail": {
+        "threshold": 0.5,
+        "n_estimators": 99
+      }
+    },
+    {
+      "feature_set": "extrinsic",
+      "model": "lightgbm",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7375886524822695,
+        "f1_at_05": 0.7083333333333334,
+        "threshold": 0.44999999999999996,
+        "auc": 0.679303247368582
+      },
+      "ci": {
+        "auc": {
+          "low": 0.6330702126353236,
+          "high": 0.721933854200484
+        },
+        "f1": {
+          "low": 0.7023508334971926,
+          "high": 0.7692351598173517
+        }
+      },
+      "cv_mean": 0.5865473481801501,
+      "cv_std": 0.015662331814079656,
+      "n_features": 27,
+      "detail": {
+        "threshold": 0.44999999999999996,
+        "n_estimators": 40
+      }
+    },
+    {
+      "feature_set": "intrinsic",
+      "model": "linear",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.28324562071418014,
+        "rmse": 1.6200180435150766,
+        "medape": 0.6407986230840476
+      },
+      "ci": {
+        "r2": {
+          "low": 0.20644591142467836,
+          "high": 0.35544716839286494
+        },
+        "rmse": {
+          "low": 1.4318739636939914,
+          "high": 1.8066342878141548
+        }
+      },
+      "cv_mean": 0.2242498031520271,
+      "cv_std": 0.0949886375785432,
+      "n_features": 63,
+      "detail": {
+        "threshold": 0.5,
+        "alpha": 193.06977288832496
+      }
+    },
+    {
+      "feature_set": "intrinsic",
+      "model": "linear",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7479508196721312,
+        "f1_at_05": 0.7025089605734767,
+        "threshold": 0.39999999999999997,
+        "auc": 0.6147991155582274
+      },
+      "ci": {
+        "auc": {
+          "low": 0.5681449331491717,
+          "high": 0.6572668347484523
+        },
+        "f1": {
+          "low": 0.7159265481663045,
+          "high": 0.7786618348739429
+        }
+      },
+      "cv_mean": 0.5907779044293984,
+      "cv_std": 0.04545503324267067,
+      "n_features": 63,
+      "detail": {
+        "threshold": 0.39999999999999997,
+        "C": 0.01
+      }
+    },
+    {
+      "feature_set": "intrinsic",
+      "model": "lightgbm",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.2936060639048216,
+        "rmse": 1.6082670170167086,
+        "medape": 0.6490187027902796
+      },
+      "ci": {
+        "r2": {
+          "low": 0.22558654569485326,
+          "high": 0.3576685473595537
+        },
+        "rmse": {
+          "low": 1.430783742503017,
+          "high": 1.7796253983547936
+        }
+      },
+      "cv_mean": 0.21127825897193006,
+      "cv_std": 0.11204124181285116,
+      "n_features": 63,
+      "detail": {
+        "threshold": 0.5,
+        "n_estimators": 97
+      }
+    },
+    {
+      "feature_set": "intrinsic",
+      "model": "lightgbm",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7288888888888889,
+        "f1_at_05": 0.6952264381884945,
+        "threshold": 0.44999999999999996,
+        "auc": 0.6214426182737083
+      },
+      "ci": {
+        "auc": {
+          "low": 0.5762549281510357,
+          "high": 0.6647054687194875
+        },
+        "f1": {
+          "low": 0.6944428838951311,
+          "high": 0.7604426559356137
+        }
+      },
+      "cv_mean": 0.5773135217651392,
+      "cv_std": 0.04638701150582716,
+      "n_features": 63,
+      "detail": {
+        "threshold": 0.44999999999999996,
+        "n_estimators": 40
+      }
+    },
+    {
+      "feature_set": "combined",
+      "model": "linear",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.49711083346055784,
+        "rmse": 1.3569717739513583,
+        "medape": 0.5515536885191965
+      },
+      "ci": {
+        "r2": {
+          "low": 0.42996408098507793,
+          "high": 0.5592740515801361
+        },
+        "rmse": {
+          "low": 1.1934225666321012,
+          "high": 1.5155965692188538
+        }
+      },
+      "cv_mean": 0.36822287277222515,
+      "cv_std": 0.1284184880801205,
+      "n_features": 90,
+      "detail": {
+        "threshold": 0.5,
+        "alpha": 0.01
+      }
+    },
+    {
+      "feature_set": "combined",
+      "model": "linear",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7549530761209593,
+        "f1_at_05": 0.7078507078507078,
+        "threshold": 0.35,
+        "auc": 0.671054910791616
+      },
+      "ci": {
+        "auc": {
+          "low": 0.6259968294670023,
+          "high": 0.711719886758249
+        },
+        "f1": {
+          "low": 0.7235329628565338,
+          "high": 0.7850007390922304
+        }
+      },
+      "cv_mean": 0.6369512749631674,
+      "cv_std": 0.03954997255715354,
+      "n_features": 90,
+      "detail": {
+        "threshold": 0.35,
+        "C": 0.01
+      }
+    },
+    {
+      "feature_set": "combined",
+      "model": "lightgbm",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.5077323128959834,
+        "rmse": 1.3425650543307357,
+        "medape": 0.5445164506248279
+      },
+      "ci": {
+        "r2": {
+          "low": 0.4315513627730789,
+          "high": 0.5746579791914566
+        },
+        "rmse": {
+          "low": 1.1738358704469345,
+          "high": 1.5028489020951643
+        }
+      },
+      "cv_mean": 0.39455605834564267,
+      "cv_std": 0.15111881080321593,
+      "n_features": 90,
+      "detail": {
+        "threshold": 0.5,
+        "n_estimators": 97
+      }
+    },
+    {
+      "feature_set": "combined",
+      "model": "lightgbm",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.7442922374429224,
+        "f1_at_05": 0.6993377483443709,
+        "threshold": 0.42499999999999993,
+        "auc": 0.6821613800552266
+      },
+      "ci": {
+        "auc": {
+          "low": 0.6363616041943972,
+          "high": 0.7241040224362221
+        },
+        "f1": {
+          "low": 0.7089782487530905,
+          "high": 0.7750556792873051
+        }
+      },
+      "cv_mean": 0.6088760618030937,
+      "cv_std": 0.046085647973573396,
+      "n_features": 90,
+      "detail": {
+        "threshold": 0.42499999999999993,
+        "n_estimators": 42
+      }
+    },
+    {
+      "feature_set": "combined_postrelease",
+      "model": "linear",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.6417469443569677,
+        "rmse": 1.1453273345322332,
+        "medape": 0.4852107685252531
+      },
+      "ci": {
+        "r2": {
+          "low": 0.5878613590521086,
+          "high": 0.6908604822510886
+        },
+        "rmse": {
+          "low": 1.003386842262028,
+          "high": 1.2905564610518174
+        }
+      },
+      "cv_mean": 0.5589355898382069,
+      "cv_std": 0.13191605304030965,
+      "n_features": 93,
+      "detail": {
+        "threshold": 0.5,
+        "alpha": 0.01
+      }
+    },
+    {
+      "feature_set": "combined_postrelease",
+      "model": "linear",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.8060046189376443,
+        "f1_at_05": 0.8060046189376443,
+        "threshold": 0.5,
+        "auc": 0.8364088403419572
+      },
+      "ci": {
+        "auc": {
+          "low": 0.8042367945330682,
+          "high": 0.8681949744258547
+        },
+        "f1": {
+          "low": 0.7754048969116857,
+          "high": 0.8329665161775771
+        }
+      },
+      "cv_mean": 0.7873736252076007,
+      "cv_std": 0.03524473646312439,
+      "n_features": 93,
+      "detail": {
+        "threshold": 0.5,
+        "C": 0.01
+      }
+    },
+    {
+      "feature_set": "combined_postrelease",
+      "model": "lightgbm",
+      "task": "reg",
+      "metrics": {
+        "r2": 0.6500113883145473,
+        "rmse": 1.132039629746209,
+        "medape": 0.5083970884047739
+      },
+      "ci": {
+        "r2": {
+          "low": 0.5987012792031934,
+          "high": 0.6948294746681584
+        },
+        "rmse": {
+          "low": 1.004835138821569,
+          "high": 1.2627018617921504
+        }
+      },
+      "cv_mean": 0.5690111786175139,
+      "cv_std": 0.13217930437238923,
+      "n_features": 93,
+      "detail": {
+        "threshold": 0.5,
+        "n_estimators": 285
+      }
+    },
+    {
+      "feature_set": "combined_postrelease",
+      "model": "lightgbm",
+      "task": "clf",
+      "metrics": {
+        "f1": 0.8012958963282938,
+        "f1_at_05": 0.8054607508532423,
+        "threshold": 0.39999999999999997,
+        "auc": 0.8311103412437207
+      },
+      "ci": {
+        "auc": {
+          "low": 0.7968575121733442,
+          "high": 0.8612239611493824
+        },
+        "f1": {
+          "low": 0.770768480830632,
+          "high": 0.8278044535499028
+        }
+      },
+      "cv_mean": 0.8042036541670093,
+      "cv_std": 0.03540019893883081,
+      "n_features": 93,
+      "detail": {
+        "threshold": 0.39999999999999997,
+        "n_estimators": 80
+      }
+    }
+  ],
+  "shap": {
+    "three_way": {
+      "Budget": 0.278687835179087,
+      "Branding": 0.2265297654522642,
+      "Intrinsic": 0.4947823993686489
+    },
+    "family_share": {
+      "extrinsic": 0.5052176006313512,
+      "intrinsic": 0.4947823993686489
+    },
+    "subgroup_share": {
+      "Budget": 0.278687835179087,
+      "Cast": 0.044981191126579806,
+      "Director": 0.032030011200465724,
+      "Franchise": 0.012175161399353339,
+      "Studio": 0.13734340172586534,
+      "Genre": 0.059206751284032896,
+      "Runtime": 0.05719124456911916,
+      "Timing": 0.049067869058865746,
+      "Language": 0.0025009203644347096,
+      "Plot": 0.1323876359685586,
+      "Keywords": 0.19442797812363768
+    },
+    "per_film_three_way": {
+      "Budget": 0.256292768671981,
+      "Branding": 0.22986548306816837,
+      "Intrinsic": 0.5138417482598506
+    },
+    "top": [
+      {
+        "feature": "log_budget",
+        "mean_abs": 0.7193393908680629,
+        "share": 0.278687835179087,
+        "family": "extrinsic",
+        "subgroup": "Budget"
+      },
+      {
+        "feature": "n_major_studios",
+        "mean_abs": 0.2716308412607858,
+        "share": 0.1052357372331458,
+        "family": "extrinsic",
+        "subgroup": "Studio"
+      },
+      {
+        "feature": "runtime",
+        "mean_abs": 0.14762006029039532,
+        "share": 0.05719124456911916,
+        "family": "intrinsic",
+        "subgroup": "Runtime"
+      },
+      {
+        "feature": "kw_svd_01",
+        "mean_abs": 0.08926680995334525,
+        "share": 0.03458391732061239,
+        "family": "intrinsic",
+        "subgroup": "Keywords"
+      },
+      {
+        "feature": "kw_svd_03",
+        "mean_abs": 0.07357212274763758,
+        "share": 0.028503451748035643,
+        "family": "intrinsic",
+        "subgroup": "Keywords"
+      },
+      {
+        "feature": "is_major_studio",
+        "mean_abs": 0.0634916595297611,
+        "share": 0.024598059512525944,
+        "family": "extrinsic",
+        "subgroup": "Studio"
+      },
+      {
+        "feature": "kw_svd_11",
+        "mean_abs": 0.05908518551403111,
+        "share": 0.02289089496710217,
+        "family": "intrinsic",
+        "subgroup": "Keywords"
+      },
+      {
+        "feature": "month_cos",
+        "mean_abs": 0.05839527091836522,
+        "share": 0.02262360694205386,
+        "family": "intrinsic",
+        "subgroup": "Timing"
+      },
+      {
+        "feature": "genre_drama",
+        "mean_abs": 0.056678676254876124,
+        "share": 0.021958560572119288,
+        "family": "intrinsic",
+        "subgroup": "Genre"
+      },
+      {
+        "feature": "director_prior_mean_log_revenue",
+        "mean_abs": 0.05153185772168285,
+        "share": 0.019964570345413744,
+        "family": "extrinsic",
+        "subgroup": "Director"
+      },
+      {
+        "feature": "kw_svd_06",
+        "mean_abs": 0.04792418664076039,
+        "share": 0.018566879552522234,
+        "family": "intrinsic",
+        "subgroup": "Keywords"
+      },
+      {
+        "feature": "cast_prior_film_count",
+        "mean_abs": 0.04761407194548642,
+        "share": 0.01844673432736109,
+        "family": "extrinsic",
+        "subgroup": "Cast"
+      },
+      {
+        "feature": "kw_svd_00",
+        "mean_abs": 0.043101177258048635,
+        "share": 0.016698340082864728,
+        "family": "intrinsic",
+        "subgroup": "Keywords"
+      },
+      {
+        "feature": "kw_svd_04",
+        "mean_abs": 0.04176479517244496,
+        "share": 0.016180596393116878,
+        "family": "intrinsic",
+        "subgroup": "Keywords"
+      },
+      {
+        "feature": "kw_svd_09",
+        "mean_abs": 0.037461541292701836,
+        "share": 0.01451342158912845,
+        "family": "intrinsic",
+        "subgroup": "Keywords"
+      }
+    ]
+  },
+  "brand": {
+    "mean_predicted": 110418210.01675971,
+    "median_predicted": 59052094.69559221,
+    "mean_at_median_extrinsic": 81383811.84548669,
+    "mean_brand_off": 62412823.35477707,
+    "mean_median_gap": 29034398.171273045,
+    "median_median_gap": -8988301.163353892,
+    "mean_brand_gap": 48005386.661982656,
+    "median_brand_gap": 18853531.175820004,
+    "share_positive_brand_gap": 0.7180685358255452,
+    "share_positive_median_gap": 0.4439252336448598,
+    "train_medians": {
+      "log_budget": 17.41963475473646,
+      "is_major_studio": 1.0,
+      "n_major_studios": 1.0,
+      "is_franchise": 0.0,
+      "is_sequel_keyword": 0.0,
+      "has_title_link": 0.0,
+      "cast_prior_film_count": 2.0,
+      "cast_prior_mean_log_revenue": 12.113765031511026,
+      "cast_experienced_share": 0.6666666666666666,
+      "director_prior_film_count": 1.0,
+      "director_prior_mean_log_revenue": 16.18707500958118,
+      "director_prior_hit_rate": 0.0
+    },
+    "shap_dollar_mean": {
+      "Budget": 45129167.76584315,
+      "Branding": 15550649.95042106,
+      "Intrinsic": 18934319.692020427
+    },
+    "shap_dollar_median": {
+      "Budget": 6786588.299218424,
+      "Branding": 2232634.0403294805,
+      "Intrinsic": 710298.2418054175
+    }
+  },
+  "temporal": [
+    {
+      "era": "1980s",
+      "start": 1980,
+      "end": 1989,
+      "n_train": 200,
+      "n_era": 204,
+      "skipped": false,
+      "r2": -0.19262820873368636,
+      "three_way": {
+        "Budget": 0.07789385557348223,
+        "Branding": 0.2244255481736744,
+        "Intrinsic": 0.6976805962528433
+      },
+      "per_film": {
+        "Budget": {
+          "mean": 0.07739503938269754,
+          "low": 0.07254321080739139,
+          "high": 0.08281766115653313
+        },
+        "Branding": {
+          "mean": 0.2219588711374553,
+          "low": 0.21110126340080165,
+          "high": 0.23248995218656476
+        },
+        "Intrinsic": {
+          "mean": 0.7006460894798471,
+          "low": 0.6881747480649685,
+          "high": 0.7123741680967086
+        }
+      }
+    },
+    {
+      "era": "1990s",
+      "start": 1990,
+      "end": 1999,
+      "n_train": 404,
+      "n_era": 535,
+      "skipped": false,
+      "r2": 0.1555363600695192,
+      "three_way": {
+        "Budget": 0.052730114582347096,
+        "Branding": 0.21561653322651336,
+        "Intrinsic": 0.7316533521911396
+      },
+      "per_film": {
+        "Budget": {
+          "mean": 0.05277488657786899,
+          "low": 0.05063087251128979,
+          "high": 0.05519636541529242
+        },
+        "Branding": {
+          "mean": 0.21446663304097188,
+          "low": 0.20845446393030614,
+          "high": 0.22007669468561933
+        },
+        "Intrinsic": {
+          "mean": 0.7327584803811592,
+          "low": 0.7269174167485655,
+          "high": 0.7385866262219608
+        }
+      }
+    },
+    {
+      "era": "2000s",
+      "start": 2000,
+      "end": 2009,
+      "n_train": 939,
+      "n_era": 1327,
+      "skipped": false,
+      "r2": 0.41864872428383304,
+      "three_way": {
+        "Budget": 0.16048126293521722,
+        "Branding": 0.1807194024582792,
+        "Intrinsic": 0.6587993346065036
+      },
+      "per_film": {
+        "Budget": {
+          "mean": 0.1513034540888103,
+          "low": 0.14696704929375215,
+          "high": 0.15561615115826752
+        },
+        "Branding": {
+          "mean": 0.17997927147035253,
+          "low": 0.17769208172482706,
+          "high": 0.18234360294177937
+        },
+        "Intrinsic": {
+          "mean": 0.6687172744408373,
+          "low": 0.6640619289697144,
+          "high": 0.6729101839494541
+        }
+      }
+    },
+    {
+      "era": "2010\u20132016",
+      "start": 2010,
+      "end": 2016,
+      "n_train": 2266,
+      "n_era": 944,
+      "skipped": false,
+      "r2": 0.49976928494651895,
+      "three_way": {
+        "Budget": 0.28356895296075557,
+        "Branding": 0.2091394258949498,
+        "Intrinsic": 0.5072916211442947
+      },
+      "per_film": {
+        "Budget": {
+          "mean": 0.2582818486844973,
+          "low": 0.2500133026181959,
+          "high": 0.26704803542013733
+        },
+        "Branding": {
+          "mean": 0.21292130749106014,
+          "low": 0.20946906641891383,
+          "high": 0.21639688645787525
+        },
+        "Intrinsic": {
+          "mean": 0.5287968438244425,
+          "low": 0.521121676297386,
+          "high": 0.5363390854568442
+        }
+      }
+    }
+  ],
+  "misses": {
+    "over": [
+      {
+        "title": "The Adventurer: The Curse of the Midas Box",
+        "year": 2013,
+        "budget": 25756915.58776057,
+        "actual": 6592.740113843196,
+        "predicted": 88493513.99162741,
+        "log_error": 9.504715479223798,
+        "is_hit": 0
+      },
+      {
+        "title": "Mi America",
+        "year": 2015,
+        "budget": 2126608.63621404,
+        "actual": 3372.1936945679786,
+        "predicted": 6643428.255736246,
+        "log_error": 7.585819932273807,
+        "is_hit": 0
+      },
+      {
+        "title": "Foodfight!",
+        "year": 2012,
+        "budget": 67949809.65738328,
+        "actual": 77050.90262472449,
+        "predicted": 141466798.8434483,
+        "log_error": 7.515354054895534,
+        "is_hit": 0
+      },
+      {
+        "title": "Strangerland",
+        "year": 2015,
+        "budget": 10126707.791495431,
+        "actual": 17693.383853300817,
+        "predicted": 11178487.539438741,
+        "log_error": 6.448555678757055,
+        "is_hit": 0
+      },
+      {
+        "title": "Maniac",
+        "year": 2012,
+        "budget": 6272290.122219996,
+        "actual": 32491.508214786612,
+        "predicted": 11535998.368299967,
+        "log_error": 5.8722489485847795,
+        "is_hit": 0
+      },
+      {
+        "title": "The Opposite Sex",
+        "year": 2014,
+        "budget": 3345865.281034155,
+        "actual": 45625.43565046575,
+        "predicted": 11347952.532654084,
+        "log_error": 5.516327252677479,
+        "is_hit": 0
+      },
+      {
+        "title": "Maggie",
+        "year": 2015,
+        "budget": 4050683.116598172,
+        "actual": 189482.8548282293,
+        "predicted": 35692554.73330351,
+        "log_error": 5.238398850541296,
+        "is_hit": 0
+      },
+      {
+        "title": "Deadfall",
+        "year": 2012,
+        "budget": 12544580.244439991,
+        "actual": 69362.12031656982,
+        "predicted": 7785971.395886115,
+        "log_error": 4.720737952639146,
+        "is_hit": 0
+      }
+    ],
+    "under": [
+      {
+        "title": "A Haunted House",
+        "year": 2013,
+        "budget": 2575691.558776057,
+        "actual": 61962570.093474194,
+        "predicted": 1578412.7025631275,
+        "log_error": -3.6701107711297496,
+        "is_hit": 1
+      },
+      {
+        "title": "The Prince",
+        "year": 2014,
+        "budget": 18250174.2601863,
+        "actual": 270291975.3036352,
+        "predicted": 9376664.543466235,
+        "log_error": -3.3612786573316704,
+        "is_hit": 1
+      },
+      {
+        "title": "The Iron Lady",
+        "year": 2011,
+        "budget": 13871702.760500258,
+        "actual": 122665012.21971518,
+        "predicted": 8060850.771620731,
+        "log_error": -2.7224380563309136,
+        "is_hit": 1
+      },
+      {
+        "title": "Unfriended",
+        "year": 2015,
+        "budget": 1012670.779149543,
+        "actual": 63678855.07485169,
+        "predicted": 4286892.285617197,
+        "log_error": -2.698290500540354,
+        "is_hit": 1
+      },
+      {
+        "title": "The Imitation Game",
+        "year": 2014,
+        "budget": 14194579.9801449,
+        "actual": 236801798.35895485,
+        "predicted": 17020723.84840201,
+        "log_error": -2.632791845878078,
+        "is_hit": 1
+      },
+      {
+        "title": "Sinister",
+        "year": 2012,
+        "budget": 3136145.061109998,
+        "actual": 81239160.58555399,
+        "predicted": 6359022.765230269,
+        "log_error": -2.54752269185191,
+        "is_hit": 1
+      },
+      {
+        "title": "Spring Breakers",
+        "year": 2013,
+        "budget": 5151383.117552114,
+        "actual": 32684788.20280573,
+        "predicted": 2880725.61526658,
+        "log_error": -2.428867564933638,
+        "is_hit": 1
+      },
+      {
+        "title": "Begin Again",
+        "year": 2013,
+        "budget": 8242212.988083382,
+        "actual": 65386362.70263831,
+        "predicted": 5843061.296607399,
+        "log_error": -2.4150588612304826,
+        "is_hit": 1
+      }
+    ]
+  },
+  "hypothetical": [
+    {
+      "name": "No-name indie horror",
+      "blurb": "October horror, $2M, debut cast and director, no major studio, no franchise.",
+      "budget": 2000000,
+      "studio": "Independent",
+      "franchise": false,
+      "star_percentile": 0,
+      "log_revenue": 16.849447276765275,
+      "revenue": 20778872.365036618,
+      "hit_probability": 0.6496471537338369
+    },
+    {
+      "name": "Star-studded studio film",
+      "blurb": "June action-adventure, $180M, Disney, franchise entry, cast at the training 95th percentile.",
+      "budget": 180000000,
+      "studio": "Disney",
+      "franchise": true,
+      "star_percentile": 95,
+      "log_revenue": 20.233290417699383,
+      "revenue": 612641453.1875556,
+      "hit_probability": 0.7445672564743234
+    }
+  ],
+  "poster_word_counts": {
+    "results": 162,
+    "conclusions": 154
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.54.1",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.67.0"
+  }
+}

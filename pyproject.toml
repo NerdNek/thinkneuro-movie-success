@@ -1,0 +1,10 @@
+[project]
+name = "thinkneuro-movie-success"
+version = "1.0.0"
+description = "Extrinsic studio branding and star power versus intrinsic content as predictors of movie box office."
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
