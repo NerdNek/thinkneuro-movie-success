@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.DS_Store
+
+# Source data stays local. Drop the Kaggle CSVs in data/raw/ or let src.download fetch them.
+data/raw/*.csv
+data/processed/
+data/interim/
+
+# Fitted model bundles are rebuilt by `make all`.
+models/*.joblib
+reports/.cache/
+
+# Written by the Colab notebook at runtime; the vendored series is src/data/cpi_u_annual.json.
+/cpi_u_annual.json
