@@ -1,0 +1,99 @@
+{
+ "pre-1980": {
+  "n": 200,
+  "oof_R2": -0.432,
+  "group_shap_share": {
+   "Budget": 0.466,
+   "Branding": 0.288,
+   "Intrinsic": 0.246
+  },
+  "branding_share_ci": [
+   0.268,
+   0.308
+  ],
+  "dR2_from_branding": 0.186,
+  "dR2_ci": [
+   0.06,
+   0.333
+  ]
+ },
+ "1980s": {
+  "n": 204,
+  "oof_R2": 0.169,
+  "group_shap_share": {
+   "Budget": 0.447,
+   "Branding": 0.311,
+   "Intrinsic": 0.242
+  },
+  "branding_share_ci": [
+   0.292,
+   0.329
+  ],
+  "dR2_from_branding": 0.14,
+  "dR2_ci": [
+   0.057,
+   0.233
+  ]
+ },
+ "1990s": {
+  "n": 535,
+  "oof_R2": 0.457,
+  "group_shap_share": {
+   "Budget": 0.517,
+   "Branding": 0.255,
+   "Intrinsic": 0.228
+  },
+  "branding_share_ci": [
+   0.244,
+   0.266
+  ],
+  "dR2_from_branding": 0.011,
+  "dR2_ci": [
+   -0.021,
+   0.04
+  ]
+ },
+ "2000s": {
+  "n": 1327,
+  "oof_R2": 0.515,
+  "group_shap_share": {
+   "Budget": 0.529,
+   "Branding": 0.249,
+   "Intrinsic": 0.221
+  },
+  "branding_share_ci": [
+   0.243,
+   0.257
+  ],
+  "dR2_from_branding": 0.035,
+  "dR2_ci": [
+   0.017,
+   0.053
+  ]
+ },
+ "2010-16": {
+  "n": 944,
+  "oof_R2": 0.52,
+  "group_shap_share": {
+   "Budget": 0.539,
+   "Branding": 0.26,
+   "Intrinsic": 0.201
+  },
+  "branding_share_ci": [
+   0.252,
+   0.268
+  ],
+  "dR2_from_branding": 0.035,
+  "dR2_ci": [
+   0.013,
+   0.054
+  ]
+ },
+ "branding_share_2010s_minus_1980s": {
+  "diff": -0.051,
+  "ci": [
+   -0.07,
+   -0.03
+  ]
+ }
+}

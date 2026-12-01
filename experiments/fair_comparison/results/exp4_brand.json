@@ -1,0 +1,74 @@
+{
+ "seed42": {
+  "mean_gap_M": 48.005,
+  "mean_ci_M": [
+   42.361,
+   54.076
+  ],
+  "median_gap_M": 18.854,
+  "share_pos": 0.718,
+  "pct_of_pred_median": 0.292,
+  "vs_typical_branding_mean_M": 3.652,
+  "vs_typical_median_M": -3.674,
+  "top10pct_share_of_total_gap": 0.491
+ },
+ "grid_predicted_revenue_M": {
+  "$2M|horror_content|no_packaging": 20.779,
+  "$2M|horror_content|star_packaging": 42.444,
+  "$2M|tentpole_content|no_packaging": 5.004,
+  "$2M|tentpole_content|star_packaging": 27.333,
+  "$40M|horror_content|no_packaging": 56.748,
+  "$40M|horror_content|star_packaging": 125.625,
+  "$40M|tentpole_content|no_packaging": 53.933,
+  "$40M|tentpole_content|star_packaging": 282.473,
+  "$180M|horror_content|no_packaging": 177.87,
+  "$180M|horror_content|star_packaging": 416.452,
+  "$180M|tentpole_content|no_packaging": 172.183,
+  "$180M|tentpole_content|star_packaging": 612.641
+ },
+ "train_budget_pctiles_M": [
+  2.609,
+  36.749,
+  156.028,
+  220.484
+ ],
+ "seed0": {
+  "mean_gap_M": 45.492,
+  "mean_ci_M": [
+   40.077,
+   51.14
+  ],
+  "median_gap_M": 17.139,
+  "share_pos": 0.695,
+  "pct_of_pred_median": 0.28,
+  "vs_typical_branding_mean_M": 4.044,
+  "vs_typical_median_M": -4.855,
+  "top10pct_share_of_total_gap": 0.498
+ },
+ "seed1": {
+  "mean_gap_M": 43.127,
+  "mean_ci_M": [
+   38.008,
+   48.457
+  ],
+  "median_gap_M": 18.526,
+  "share_pos": 0.709,
+  "pct_of_pred_median": 0.269,
+  "vs_typical_branding_mean_M": 0.627,
+  "vs_typical_median_M": -4.685,
+  "top10pct_share_of_total_gap": 0.498
+ },
+ "seed7": {
+  "mean_gap_M": 56.442,
+  "mean_ci_M": [
+   49.36,
+   63.9
+  ],
+  "median_gap_M": 17.92,
+  "share_pos": 0.701,
+  "pct_of_pred_median": 0.323,
+  "vs_typical_branding_mean_M": 4.089,
+  "vs_typical_median_M": -3.722,
+  "top10pct_share_of_total_gap": 0.528
+ }
+}

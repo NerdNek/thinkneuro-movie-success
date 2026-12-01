@@ -1,0 +1,213 @@
+{
+ "base": {
+  "budget_only": [
+   0.424,
+   0.532
+  ],
+  "extrinsic": [
+   0.474,
+   0.679
+  ],
+  "intrinsic": [
+   0.294,
+   0.621
+  ],
+  "combined": [
+   0.508,
+   0.682
+  ],
+  "combined_minus_branding": [
+   0.478,
+   0.61
+  ],
+  "combined_minus_budget": [
+   0.444,
+   0.704
+  ],
+  "branding_only": [
+   0.342,
+   0.657
+  ]
+ },
+ "paired": {
+  "combined - extrinsic": {
+   "dR2": 0.034,
+   "dR2_ci": [
+    -0.007,
+    0.084
+   ],
+   "p_R2": 0.118,
+   "dAUC": 0.003,
+   "dAUC_ci": [
+    -0.035,
+    0.042
+   ],
+   "p_AUC": 0.865
+  },
+  "extrinsic - intrinsic": {
+   "dR2": 0.18,
+   "dR2_ci": [
+    0.107,
+    0.245
+   ],
+   "p_R2": 0.0,
+   "dAUC": 0.058,
+   "dAUC_ci": [
+    0.003,
+    0.11
+   ],
+   "p_AUC": 0.041
+  },
+  "combined - intrinsic": {
+   "dR2": 0.214,
+   "dR2_ci": [
+    0.166,
+    0.261
+   ],
+   "p_R2": 0.0,
+   "dAUC": 0.061,
+   "dAUC_ci": [
+    0.025,
+    0.098
+   ],
+   "p_AUC": 0.002
+  },
+  "extrinsic - budget_only": {
+   "dR2": 0.049,
+   "dR2_ci": [
+    0.0,
+    0.091
+   ],
+   "p_R2": 0.049,
+   "dAUC": 0.147,
+   "dAUC_ci": [
+    0.09,
+    0.201
+   ],
+   "p_AUC": 0.0
+  },
+  "combined - budget_only": {
+   "dR2": 0.083,
+   "dR2_ci": [
+    0.036,
+    0.135
+   ],
+   "p_R2": 0.0,
+   "dAUC": 0.15,
+   "dAUC_ci": [
+    0.092,
+    0.206
+   ],
+   "p_AUC": 0.0
+  },
+  "intrinsic - budget_only": {
+   "dR2": -0.131,
+   "dR2_ci": [
+    -0.197,
+    -0.06
+   ],
+   "p_R2": 0.0,
+   "dAUC": 0.089,
+   "dAUC_ci": [
+    0.027,
+    0.152
+   ],
+   "p_AUC": 0.005
+  },
+  "combined - combined_minus_branding": {
+   "dR2": 0.029,
+   "dR2_ci": [
+    -0.0,
+    0.054
+   ],
+   "p_R2": 0.05,
+   "dAUC": 0.072,
+   "dAUC_ci": [
+    0.036,
+    0.106
+   ],
+   "p_AUC": 0.0
+  },
+  "combined - combined_minus_budget": {
+   "dR2": 0.064,
+   "dR2_ci": [
+    0.03,
+    0.099
+   ],
+   "p_R2": 0.002,
+   "dAUC": -0.021,
+   "dAUC_ci": [
+    -0.045,
+    0.003
+   ],
+   "p_AUC": 0.075
+  },
+  "branding_only - intrinsic": {
+   "dR2": 0.048,
+   "dR2_ci": [
+    -0.026,
+    0.116
+   ],
+   "p_R2": 0.183,
+   "dAUC": 0.035,
+   "dAUC_ci": [
+    -0.021,
+    0.087
+   ],
+   "p_AUC": 0.234
+  },
+  "extrinsic - combined_minus_branding": {
+   "dR2": -0.004,
+   "dR2_ci": [
+    -0.063,
+    0.04
+   ],
+   "p_R2": 0.838,
+   "dAUC": 0.069,
+   "dAUC_ci": [
+    0.012,
+    0.124
+   ],
+   "p_AUC": 0.012
+  }
+ },
+ "shap_sum_of_abs": {
+  "Budget": 0.279,
+  "Branding": 0.227,
+  "Intrinsic": 0.495
+ },
+ "shap_abs_of_groupsum": {
+  "Budget": 0.516,
+  "Branding": 0.269,
+  "Intrinsic": 0.215
+ },
+ "shap_abs_of_groupsum_ci": {
+  "Budget": [
+   0.501,
+   0.53
+  ],
+  "Branding": [
+   0.259,
+   0.278
+  ],
+  "Intrinsic": [
+   0.204,
+   0.227
+  ]
+ },
+ "shuffled_target": {
+  "extrinsic": [
+   0.01,
+   0.51
+  ],
+  "intrinsic": [
+   0.013,
+   0.476
+  ],
+  "combined": [
+   -0.003,
+   0.497
+  ]
+ },
+ "perm_null_combined_R2_max": -0.288
+}
